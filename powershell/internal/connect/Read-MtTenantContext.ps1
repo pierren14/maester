@@ -115,7 +115,7 @@
     $cloudSource = 'Unknown'
     if ($mgContext) {
         $cloud = switch ($mgContext.Environment) {
-            'Global' { 'Commercial' } 'USGov' { 'GCCHigh' } 'USGovDoD' { 'DoD' } 'China' { 'China' } default { 'Unknown' }
+            'Global' { 'Commercial' } 'USGov' { 'GCCHigh' } 'USGovDoD' { 'DoD' } 'China' { 'China' } 'BleuCloud' { 'France(BleuCloud)' } default { 'Unknown' }
         }
         # GCC uses the worldwide endpoint and cannot be told apart from Commercial through Graph.
         $cloudSource = if ($cloud -eq 'Commercial') { 'Assumed' } elseif ($cloud -ne 'Unknown') { 'Detected' } else { 'Unknown' }
